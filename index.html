@@ -4838,7 +4838,7 @@ window.p6Ready()
 <script>
 {
 const P=[
- {id:"comm",path:"/comm",n:"Project 1",t:"A* Pathfinding",feed:"video",video:"media/p1.mp4",demo:"astar",nav:"A* Pathfinding",node:"A* Pathfinding",sub:"finds a route around walls",
+ {id:"comm",path:"/comm",n:"Project 1",t:"A* Pathfinding",feed:"video",video:"p1.mp4",demo:"astar",nav:"A* Pathfinding",node:"A* Pathfinding",sub:"finds a route around walls",
   short:"The message system everything runs on, and a planner that finds the shortest route on a map.",
   desc:"Two pieces. First, the message system every later project uses to pass information between its parts, written from scratch. Second, a path planner: give it a map and a goal, and it finds the shortest route around obstacles.",
   how:["Parts send messages to named channels; anyone interested listens to that channel. Nobody has to wait on anybody else.","The planner checks the most promising squares first. To pick the next one it asks the heap service over the message system, so the parts really do talk to each other.","The technical names: a ROS-style publish/subscribe system, a min-heap, and A* search."],
@@ -4850,7 +4850,7 @@ const P=[
   how:["The arm's motion comes from its full equations of motion, written once so they work for any number of links.","The simulation is recalculated in small time steps. The method matters: RK4 stays accurate, while Euler with a large step slowly gains energy and eventually blows up.","The controller compares where each joint is with where it should be and pushes harder the further off it is (a PID controller).","To reach a point, an inverse kinematics node works out the joint angles, and the target travels to the arm over the Project 1-style message system."],
   where:"Every motorized joint, from a factory arm to a camera stabilizer, needs a controller like this to hold position against gravity and bumps.",
   tags:["Physics simulation","PID control"]},
- {id:"kinematics",path:"/kinematics",n:"Project 3",t:"Forward Kinematics",feed:"video",video:"media/p3.mp4",demo:"fk",node:"Forward Kinematics",sub:"works out where every joint is",
+ {id:"kinematics",path:"/kinematics",n:"Project 3",t:"Forward Kinematics",feed:"video",video:"p3.mp4",demo:"fk",node:"Forward Kinematics",sub:"works out where every joint is",
   short:"Given the joint angles, work out where every part of the robot is.",
   desc:"Given how far each joint is bent, where does every part of the robot end up? This project answers that for any robot described in a URDF file. Both demos below are the Project 3 code, running live in the browser.",
   how:["Each joint shifts and rotates everything after it; stacking those steps from the base outward gives every part's position.","A robot state publisher turns joint angles into a transform per joint, and a world state publisher chains them into where each part sits in the room.","The dancing robot is driven by a state machine: it sends each pose of a choreography, a smoothing node eases the joints there, and the next pose starts once they arrive.","In the video, the same math drives a real robot arm and gripper in the lab."],
@@ -4862,7 +4862,7 @@ const P=[
   how:["The robot is described in a standard robot file (URDF), which the code reads and checks, so the same solver works for any arm.","There is no direct formula for a 6-joint arm, so the solver improves its guess step by step, nudging every joint in the direction that moves the hand closer.","Two ways to take each step: the Jacobian transpose (simple, slower) and the pseudoinverse (smarter, usually much faster). The demo can switch between them, and the difference in speed is easy to see."],
   where:"This is how a robot reaches for something it sees: the camera gives a location, inverse kinematics turns it into joint motion.",
   tags:["Inverse kinematics","Jacobian","URDF","3D"]},
- {id:"field",path:"/field",n:"Extension · pitch",t:"Smarter pickups for shared rides",feed:"video",video:"media/field.mp4",tall:true,live:true,demo:"ride",nav:"Pitch: ride-share robot",node:"Ride-share robot",sub:"the pitch, on a real MBot",
+ {id:"field",path:"/field",n:"Extension · pitch",t:"Smarter pickups for shared rides",feed:"video",video:"field.mp4",tall:true,live:true,demo:"ride",nav:"Pitch: ride-share robot",node:"Ride-share robot",sub:"the pitch, on a real MBot",
   short:"A pitch: a robot that picks the best order to collect riders, and drives it.",
   line:"A shared ride with several pickups is only as good as the order of its stops. This project builds the part of a self-driving vehicle that gets that order right, and ran it on a real robot.",
   desc:"The demo runs on an MBot. It is given rider locations and a destination, picks the order to collect them, plans a path around obstacles with the A* planner from Project 1, and drives it.",
